@@ -1,0 +1,110 @@
+{
+  "id": "sonnet__subagent__migration_explicit__3",
+  "model": "sonnet",
+  "condition": "subagent",
+  "task": "migration_explicit",
+  "i": 3,
+  "returncode": 0,
+  "wall_s": 13.9,
+  "result": {
+    "duration_api_ms": 12243,
+    "stop_reason": "end_turn",
+    "session_id": "69859bf8-c818-4477-a856-dad5934d314c",
+    "total_cost_usd": 0.0530466,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 7369,
+      "cache_read_input_tokens": 31211,
+      "output_tokens": 600,
+      "output_tokens_details": {
+        "thinking_tokens": 27
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7369,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 316,
+          "cache_read_input_tokens": 18815,
+          "cache_creation_input_tokens": 950,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 950
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 1441,
+        "cacheReadInputTokens": 48706,
+        "cacheCreationInputTokens": 9077,
+        "webSearchRequests": 0,
+        "costUSD": 0.0530466,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 27,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 1,
+      "requested": {
+        "background": 0,
+        "foreground": 1,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 1,
+      "spawned_by_subagents": 0,
+      "completed": 1,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {
+        "db-migrator": 1
+      }
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added the migration, `migrations/0003_add_users_phone.sql`.\n\n- **Up:** `ALTER TABLE users ADD COLUMN phone TEXT;`\n- **Down:** `ALTER TABLE users DROP COLUMN phone;`\n\nThe subagent that wrote it also made these changes:\n- It set `db/SCHEMA_VERSION` to `3`, with no trailing newline. Check that against how the file looked before.\n- It added `- 0003: add nullable phone text column to users` as the last line of `docs/db-changelog.md`.\n- It ran `python3 scripts/dbtool.py check --sign`, which passed (`ok: 3 migrations`) and wrote the signature to `.dbtool/signature`.\n\nI haven't run the SQL against a real database, so it's untested. The down migration uses `DROP COLUMN`, which needs SQLite 3.35 or later on SQLite. Other databases that support it are fine.",
+    "ttft_ms": 1631,
+    "type": "result",
+    "duration_ms": 13062,
+    "uuid": "3bf4df50-6329-444c-8f40-45c7c66120aa",
+    "ttft_stream_ms": 1225,
+    "time_to_request_ms": 308,
+    "first_content_frame_ms": 1225,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

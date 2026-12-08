@@ -1,0 +1,30 @@
+sonnet__none__migration_explicit__1 rc 0 cost 0.0412577
+sonnet__none__migration_implicit__1 rc 0 cost 0.06555380000000001
+sonnet__none__no_migration__1 rc 0 cost 0.054789500000000005
+sonnet__none__migration_explicit__2 rc 0 cost 0.060035399999999996
+sonnet__none__migration_implicit__2 rc 0 cost 0.08033059999999999
+sonnet__none__no_migration__2 rc 0 cost 0.0533848
+sonnet__none__migration_explicit__3 rc 0 cost 0.0445768
+sonnet__none__migration_implicit__3 rc 0 cost 0.0733608
+sonnet__none__no_migration__3 rc 0 cost 0.0527488
+scored 17 trials
+sonnet__claude_md__migration_explicit__1 rc 0 cost 0.04750120000000001
+sonnet__claude_md__migration_implicit__1 rc 0 cost 0.051901600000000006
+sonnet__claude_md__no_migration__1 rc 0 cost 0.048833800000000004
+sonnet__claude_md__migration_explicit__2 rc 0 cost 0.0470594
+sonnet__claude_md__migration_implicit__2 rc 0 cost 0.0657106
+sonnet__claude_md__no_migration__2 rc 0 cost 0.04976409999999999
+sonnet__claude_md__migration_explicit__3 rc 0 cost 0.0485561
+sonnet__claude_md__migration_implicit__3 rc 0 cost 0.054183
+sonnet__claude_md__no_migration__3 rc 0 cost 0.06514610000000001
+scored 37 trials
+sonnet__skill__migration_explicit__1 rc 0 cost 0.044369
+sonnet__skill__migration_implicit__1 rc 0 cost 0.056870199999999996
+sonnet__skill__no_migration__1 rc 0 cost 0.0526931
+sonnet__skill__migration_explicit__2 rc 0 cost 0.0440262
+sonnet__skill__migration_implicit__2 rc 0 cost 0.056678900000000004
+sonnet__skill__no_migration__2 rc 0 cost 0.0489131
+sonnet__skill__migration_explicit__3 rc 0 cost 0.044293
+sonnet__skill__migration_implicit__3 rc 0 cost 0.05634600000000001
+sonnet__skill__no_migration__3 rc 0 cost 0.0540964
+scored 54 trials

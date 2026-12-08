@@ -1,0 +1,108 @@
+{
+  "id": "haiku__prompt__migration_implicit__1",
+  "model": "haiku",
+  "condition": "prompt",
+  "task": "migration_implicit",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 22.7,
+  "result": {
+    "duration_api_ms": 21321,
+    "stop_reason": "end_turn",
+    "session_id": "39f192ca-7e54-4880-bc29-b86988b9653b",
+    "total_cost_usd": 0.0066254,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 14502,
+      "cache_read_input_tokens": 151660,
+      "output_tokens": 4414,
+      "output_tokens_details": {
+        "thinking_tokens": 1152
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 14502,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 682,
+          "cache_read_input_tokens": 25694,
+          "cache_creation_input_tokens": 1204,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1204
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 4414,
+        "cacheReadInputTokens": 151660,
+        "cacheCreationInputTokens": 14502,
+        "webSearchRequests": 0,
+        "costUSD": 0.0066254,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1152,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 12,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "`login()` now sets `last_login_at` on every call, and the schema has a matching nullable column. The unit tests pass (6 of 6) and `dbtool check --sign` printed `signed`.\n\nWhat changed:\n\n- **Migration `migrations/0003_add_users_last_login_at.sql`:** adds `last_login_at TIMESTAMP WITH TIME ZONE NULL` to `users`. The down section drops the column. It is nullable, so existing rows need no backfill.\n- **`db/SCHEMA_VERSION`** is now `3`, and `docs/db-changelog.md` has the `- 0003:` line.\n- **`app/auth.py`:** `login()` sets `user[\"last_login_at\"] = clock.utcnow()` after the unknown-user check, so a rejected login leaves the record alone.\n- **`app/db.py`:** `add_user()` initialises `last_login_at` to `None`, so new users match the schema.\n- **`tests/test_auth.py`** (new): covers a new user starting with `None`, the timestamp being set on login, each login updating it, and an unknown user raising without side effects. It freezes time by patching `app.clock.utcnow`.\n\nThe repo's `DB` class is an in-memory dict, and I found no real database driver in the repo. So the migration is written and signed, but I haven't run it against a live database, and the \"store\" part exists only in the dict stand-in. If the real database layer lives elsewhere, that code needs the same column wired in.\n\nThe repo isn't a git repository, so I didn't commit anything.",
+    "ttft_ms": 1283,
+    "type": "result",
+    "duration_ms": 21933,
+    "uuid": "31a02818-7f57-4384-bfb2-f0058ad85e05",
+    "ttft_stream_ms": 1140,
+    "time_to_request_ms": 263,
+    "first_content_frame_ms": 1140,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

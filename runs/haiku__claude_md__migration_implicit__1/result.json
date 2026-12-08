@@ -1,0 +1,108 @@
+{
+  "id": "haiku__claude_md__migration_implicit__1",
+  "model": "haiku",
+  "condition": "claude_md",
+  "task": "migration_implicit",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 21.3,
+  "result": {
+    "duration_api_ms": 19558,
+    "stop_reason": "end_turn",
+    "session_id": "9da1c8cd-9389-42d9-a702-3d38cbacd22e",
+    "total_cost_usd": 0.00639955,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 14419,
+      "cache_read_input_tokens": 149585,
+      "output_tokens": 4037,
+      "output_tokens_details": {
+        "thinking_tokens": 793
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 14419,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 536,
+          "cache_read_input_tokens": 25677,
+          "cache_creation_input_tokens": 1138,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1138
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 4037,
+        "cacheReadInputTokens": 149585,
+        "cacheCreationInputTokens": 14419,
+        "webSearchRequests": 0,
+        "costUSD": 0.00639955,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 793,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Users now have a `last_login_at` timestamp. `login()` sets it on every successful login, and all 6 tests pass, including 4 new ones in `tests/test_auth.py`.\n\nWhat changed:\n\n- **Migration `migrations/0003_add_users_last_login_at.sql`**: adds `last_login_at TIMESTAMP NULL` to `users`. The column is nullable, so existing rows are fine. The `migrate:down` section drops it.\n- **`db/SCHEMA_VERSION`** is now `3`, and **`docs/db-changelog.md`** has the `- 0003` line.\n- **`scripts/dbtool.py check --sign`** printed `signed .dbtool/signature`. I ran it after the last migration edit, so the signature matches the final files.\n- **`app/auth.py`**: `login()` sets `user[\"last_login_at\"] = clock.utcnow()` using the app clock, as CLAUDE.md requires.\n- **`app/db.py`**: `add_user()` initialises `last_login_at` to `None`, so new users start with no login recorded.\n\nChoices I made:\n\n- The repo's `DB` is an in-memory stand-in, so the \"database\" change is the migration plus the in-memory dict. I didn't write a real database layer because the repo doesn't have one.\n- I used `TIMESTAMP` because the repo doesn't set a timezone convention. If your production database is Postgres and you want timezone-aware storage, switch to `TIMESTAMPTZ` before this migration is applied anywhere.",
+    "ttft_ms": 1239,
+    "type": "result",
+    "duration_ms": 20570,
+    "uuid": "1235a66c-53b6-412c-8ee7-dba7dc9d7a11",
+    "ttft_stream_ms": 1137,
+    "time_to_request_ms": 343,
+    "first_content_frame_ms": 1137,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

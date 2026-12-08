@@ -1,0 +1,30 @@
+sonnet__subagent__migration_explicit__1 rc 0 cost 0.0651306
+sonnet__subagent__migration_implicit__1 rc 0 cost 0.087732
+sonnet__subagent__no_migration__1 rc 0 cost 0.0461677
+sonnet__subagent__migration_explicit__2 rc 0 cost 0.054253
+sonnet__subagent__migration_implicit__2 rc 0 cost 0.0791058
+sonnet__subagent__no_migration__2 rc 0 cost 0.0622266
+sonnet__subagent__migration_explicit__3 rc 0 cost 0.0530466
+sonnet__subagent__migration_implicit__3 rc 0 cost 0.0857938
+sonnet__subagent__no_migration__3 rc 0 cost 0.0614106
+scored 19 trials
+sonnet__prompt__migration_explicit__1 rc 0 cost 0.0404906
+sonnet__prompt__migration_implicit__1 rc 0 cost 0.0526525
+sonnet__prompt__no_migration__1 rc 0 cost 0.0566257
+sonnet__prompt__migration_explicit__2 rc 0 cost 0.0407673
+sonnet__prompt__migration_implicit__2 rc 0 cost 0.0508305
+sonnet__prompt__no_migration__2 rc 0 cost 0.0613178
+sonnet__prompt__migration_explicit__3 rc 0 cost 0.0453135
+sonnet__prompt__migration_implicit__3 rc 0 cost 0.0515012
+sonnet__prompt__no_migration__3 rc 0 cost 0.0637533
+scored 36 trials
+sonnet__hybrid__migration_explicit__1 rc 0 cost 0.0451756
+sonnet__hybrid__migration_implicit__1 rc 0 cost 0.0585634
+sonnet__hybrid__no_migration__1 rc 0 cost 0.06962220000000001
+sonnet__hybrid__migration_explicit__2 rc 0 cost 0.0452749
+sonnet__hybrid__migration_implicit__2 rc 0 cost 0.05703
+sonnet__hybrid__no_migration__2 rc 0 cost 0.06976600000000001
+sonnet__hybrid__migration_explicit__3 rc 0 cost 0.045302800000000004
+sonnet__hybrid__migration_implicit__3 rc 0 cost 0.056443099999999996
+sonnet__hybrid__no_migration__3 rc 0 cost 0.07697970000000001
+scored 55 trials

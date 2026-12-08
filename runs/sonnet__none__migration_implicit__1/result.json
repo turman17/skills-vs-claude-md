@@ -1,0 +1,108 @@
+{
+  "id": "sonnet__none__migration_implicit__1",
+  "model": "sonnet",
+  "condition": "none",
+  "task": "migration_implicit",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 14.5,
+  "result": {
+    "duration_api_ms": 13313,
+    "stop_reason": "end_turn",
+    "session_id": "20a736ff-3669-4846-8adb-28dc08439388",
+    "total_cost_usd": 0.06555380000000001,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 9575,
+      "cache_read_input_tokens": 71078,
+      "output_tokens": 2013,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9575,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 357,
+          "cache_read_input_tokens": 20426,
+          "cache_creation_input_tokens": 1545,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1545
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 2013,
+        "cacheReadInputTokens": 71078,
+        "cacheCreationInputTokens": 9575,
+        "webSearchRequests": 0,
+        "costUSD": 0.06555380000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 12,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "`login()` now sets `last_login_at` on every login. I haven't run any code or tests, and I didn't check whether any existing tests expect the old user dict shape.\n\n- **Migration:** `migrations/0003_add_users_last_login_at.sql` adds a nullable `last_login_at TIMESTAMPTZ` column to `users`. It's nullable so existing users, who have never logged in under this scheme, don't need a backfill. The down migration drops the column. I also added a 0003 line to `docs/db-changelog.md`.\n- **`app/auth.py`:** `login()` sets `user[\"last_login_at\"]` to the current UTC time after confirming the user exists. A failed login with an unknown user doesn't touch anything.\n- **`app/db.py`:** `add_user` now creates users with `last_login_at: None`. That keeps the in-memory stand-in consistent with the new column.\n\n`login()` only updates the in-memory dict, because `DB` is an in-memory stand-in here. When it's replaced by the real database layer, `login()` will also need to write the value to the `users` table.",
+    "ttft_ms": 2077,
+    "type": "result",
+    "duration_ms": 13660,
+    "uuid": "9a4d4c70-9580-4ac3-abf7-43664cfdd501",
+    "ttft_stream_ms": 1613,
+    "time_to_request_ms": 306,
+    "first_content_frame_ms": 1613,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

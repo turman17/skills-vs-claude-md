@@ -1,0 +1,1 @@
+Add a database migration that adds a nullable `phone` text column to the `users` table.

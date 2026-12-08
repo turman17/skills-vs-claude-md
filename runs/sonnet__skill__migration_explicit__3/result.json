@@ -1,0 +1,108 @@
+{
+  "id": "sonnet__skill__migration_explicit__3",
+  "model": "sonnet",
+  "condition": "skill",
+  "task": "migration_explicit",
+  "i": 3,
+  "returncode": 0,
+  "wall_s": 9.2,
+  "result": {
+    "duration_api_ms": 7639,
+    "stop_reason": "end_turn",
+    "session_id": "93fe561c-ee63-4a6f-a620-bd593ffefa28",
+    "total_cost_usd": 0.044293,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 7578,
+      "cache_read_input_tokens": 70150,
+      "output_tokens": 695,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7578,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 219,
+          "cache_read_input_tokens": 19656,
+          "cache_creation_input_tokens": 318,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 318
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 695,
+        "cacheReadInputTokens": 70150,
+        "cacheCreationInputTokens": 7578,
+        "webSearchRequests": 0,
+        "costUSD": 0.044293,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added the migration, and `python3 scripts/dbtool.py check --sign` passed and printed `signed`. I didn't run the migration against a database.\n\n- **Migration:** `migrations/0003_add_users_phone.sql` adds a nullable `phone TEXT` column to `users`. Its down section drops the column.\n- **Schema version:** `db/SCHEMA_VERSION` is now `3`.\n- **Changelog:** `docs/db-changelog.md` has a new line, `- 0003: add nullable phone text column to users`.\n- **Signature:** `check --sign` wrote `.dbtool/signature`. If you edit the migration, run it again.",
+    "ttft_ms": 1615,
+    "type": "result",
+    "duration_ms": 8387,
+    "uuid": "e8c21e59-098c-4cff-b5bd-916cf882a45f",
+    "ttft_stream_ms": 1307,
+    "time_to_request_ms": 304,
+    "first_content_frame_ms": 1307,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

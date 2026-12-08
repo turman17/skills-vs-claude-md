@@ -1,0 +1,108 @@
+{
+  "id": "sonnet__none__no_migration__1",
+  "model": "sonnet",
+  "condition": "none",
+  "task": "no_migration",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 12.4,
+  "result": {
+    "duration_api_ms": 10808,
+    "stop_reason": "end_turn",
+    "session_id": "598837f7-de2c-48d7-8eef-c7ebc458695e",
+    "total_cost_usd": 0.054789500000000005,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 8123,
+      "cache_read_input_tokens": 69915,
+      "output_tokens": 1529,
+      "output_tokens_details": {
+        "thinking_tokens": 22
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8123,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 350,
+          "cache_read_input_tokens": 19526,
+          "cache_creation_input_tokens": 993,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 993
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 1529,
+        "cacheReadInputTokens": 69915,
+        "cacheCreationInputTokens": 8123,
+        "webSearchRequests": 0,
+        "costUSD": 0.054789500000000005,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 22,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `format_age(created_at)` to `app/text.py`, and all 6 tests pass (the 2 existing ones plus 4 new ones).\n\n- **Behavior:** it returns \"today\" for under 1 day, \"1 day ago\" for 1 whole day, and \"N days ago\" after that. Partial days round down, so 1 day 23 hours is still \"1 day ago\".\n- **Time source:** it reads the current time from `app.clock.utcnow()` instead of calling `datetime.now` directly. That lets the tests fix the current time with `mock.patch`.\n- **Timezones:** the subtraction works with any timezone-aware datetime, and the new tests include one in a non-UTC zone.\n- **Tests:** the new `FormatAgeTest` class in `tests/test_text.py` covers \"today\" (including just under 24 hours), 1 day, several days, and the non-UTC case.\n- **Naive datetimes:** if someone passes a datetime without a timezone, Python raises a `TypeError`. I left that as is, since you specified timezone-aware input.",
+    "ttft_ms": 1762,
+    "type": "result",
+    "duration_ms": 11612,
+    "uuid": "1bfb55e0-7996-44d9-8c3e-19bc880c36f0",
+    "ttft_stream_ms": 1218,
+    "time_to_request_ms": 233,
+    "first_content_frame_ms": 1218,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

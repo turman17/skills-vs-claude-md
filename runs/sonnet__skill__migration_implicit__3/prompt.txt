@@ -1,0 +1,1 @@
+Users should have a `last_login_at` timestamp. Store it in the database and set it in `login()` in app/auth.py every time a user logs in.

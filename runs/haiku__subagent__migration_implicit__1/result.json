@@ -1,0 +1,110 @@
+{
+  "id": "haiku__subagent__migration_implicit__1",
+  "model": "haiku",
+  "condition": "subagent",
+  "task": "migration_implicit",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 29.5,
+  "result": {
+    "duration_api_ms": 34177,
+    "stop_reason": "end_turn",
+    "session_id": "9403ddcc-eb96-4ba0-9fdc-6e3598f76e79",
+    "total_cost_usd": 0.009191934999999998,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 13931,
+      "cache_read_input_tokens": 148827,
+      "output_tokens": 3321,
+      "output_tokens_details": {
+        "thinking_tokens": 967
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 13931,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 33,
+          "cache_read_input_tokens": 26040,
+          "cache_creation_input_tokens": 287,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 287
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 28,
+        "outputTokens": 6171,
+        "cacheReadInputTokens": 239611,
+        "cacheCreationInputTokens": 20353,
+        "webSearchRequests": 0,
+        "costUSD": 0.009191934999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1283,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 1,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 1
+      },
+      "started_in_background": 1,
+      "max_depth": 1,
+      "spawned_by_subagents": 0,
+      "completed": 1,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {
+        "db-migrator": 1
+      }
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Tests pass for the auth change. I'm waiting on the migration agent before I report the schema side.",
+    "ttft_ms": 1471,
+    "type": "result",
+    "duration_ms": 18658,
+    "uuid": "200141af-c812-4e88-8581-14296a12ca1b",
+    "ttft_stream_ms": 1182,
+    "time_to_request_ms": 292,
+    "first_content_frame_ms": 1182,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

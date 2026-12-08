@@ -1,0 +1,108 @@
+{
+  "id": "sonnet__prompt__migration_implicit__2",
+  "model": "sonnet",
+  "condition": "prompt",
+  "task": "migration_implicit",
+  "i": 2,
+  "returncode": 0,
+  "wall_s": 10.1,
+  "result": {
+    "duration_api_ms": 8489,
+    "stop_reason": "end_turn",
+    "session_id": "a9ab60cb-ee29-4658-a9f5-54eb8836408a",
+    "total_cost_usd": 0.0508305,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 8195,
+      "cache_read_input_tokens": 71045,
+      "output_tokens": 1093,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8195,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 332,
+          "cache_read_input_tokens": 19946,
+          "cache_creation_input_tokens": 645,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 645
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 1093,
+        "cacheReadInputTokens": 71045,
+        "cacheCreationInputTokens": 8195,
+        "webSearchRequests": 0,
+        "costUSD": 0.0508305,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Users now have a `last_login_at` timestamp, and `login()` sets it on every successful login. I didn't run any tests or call `login()`. The only check I ran was `dbtool.py check --sign`, which printed `ok: 3 migrations` and `signed`.\n\n- **Migration:** `migrations/0003_add_users_last_login_at.sql` adds a nullable `last_login_at TIMESTAMP` column to `users`. The down section drops the column.\n- **Bookkeeping:** `db/SCHEMA_VERSION` is now `3`, and `docs/db-changelog.md` has a new `0003` line.\n- **`login()`:** In `app/auth.py` it now sets `user[\"last_login_at\"]` to `clock.utcnow()` after the user lookup succeeds. A login for an unknown user raises `UnknownUser` and sets nothing.\n- **In-memory DB:** `DB.add_user` in `app/db.py` now starts each user with `last_login_at` as `None`.",
+    "ttft_ms": 1903,
+    "type": "result",
+    "duration_ms": 9289,
+    "uuid": "05b3a672-8413-44a9-b701-7a1e67b46761",
+    "ttft_stream_ms": 1200,
+    "time_to_request_ms": 262,
+    "first_content_frame_ms": 1200,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

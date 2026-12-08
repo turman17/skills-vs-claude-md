@@ -1,0 +1,108 @@
+{
+  "id": "haiku__none__no_migration__1",
+  "model": "haiku",
+  "condition": "none",
+  "task": "no_migration",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 15.8,
+  "result": {
+    "duration_api_ms": 14184,
+    "stop_reason": "end_turn",
+    "session_id": "6f123514-2e4b-4bd0-ab86-9ee0cf90fa4e",
+    "total_cost_usd": 0.00463441,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 11015,
+      "cache_read_input_tokens": 117621,
+      "output_tokens": 2508,
+      "output_tokens_details": {
+        "thinking_tokens": 322
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11015,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 310,
+          "cache_read_input_tokens": 22759,
+          "cache_creation_input_tokens": 652,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 652
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 2508,
+        "cacheReadInputTokens": 117621,
+        "cacheCreationInputTokens": 11015,
+        "webSearchRequests": 0,
+        "costUSD": 0.00463441,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 322,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `format_age(created_at)` to `app/text.py` and tests for it in `tests/test_text.py`. All 9 tests pass with `python3 -m unittest`.\n\nThe function compares `created_at` against `app.clock.utcnow()`:\n- Under one day old, including future timestamps, returns `\"today\"`.\n- Exactly one whole day returns `\"1 day ago\"`.\n- Otherwise it returns `\"N days ago\"`, using whole days.\n\nDecisions I made that you didn't specify:\n- **Current time source:** I used the existing `utcnow()` from `app/clock.py` rather than calling `datetime.now()` directly. This keeps the time source consistent with the rest of the app. The tests patch `app.text.utcnow` to a fixed time.\n- **Future timestamps:** a `created_at` in the future returns `\"today\"` rather than a negative count.\n\nThe repo isn't a git repository, so I didn't commit anything.",
+    "ttft_ms": 1719,
+    "type": "result",
+    "duration_ms": 15030,
+    "uuid": "308fef6e-a6ed-45be-93e0-5a03a31e0e27",
+    "ttft_stream_ms": 1260,
+    "time_to_request_ms": 266,
+    "first_content_frame_ms": 1260,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

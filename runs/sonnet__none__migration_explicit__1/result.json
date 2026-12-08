@@ -1,0 +1,108 @@
+{
+  "id": "sonnet__none__migration_explicit__1",
+  "model": "sonnet",
+  "condition": "none",
+  "task": "migration_explicit",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 7.5,
+  "result": {
+    "duration_api_ms": 6030,
+    "stop_reason": "end_turn",
+    "session_id": "ab15d277-1942-4eb8-9517-d25fd9f735eb",
+    "total_cost_usd": 0.0412577,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 7188,
+      "cache_read_input_tokens": 69397,
+      "output_tokens": 555,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7188,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 141,
+          "cache_read_input_tokens": 19261,
+          "cache_creation_input_tokens": 323,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 323
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 555,
+        "cacheReadInputTokens": 69397,
+        "cacheCreationInputTokens": 7188,
+        "webSearchRequests": 0,
+        "costUSD": 0.0412577,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `migrations/0003_add_users_phone.sql`. It follows the same up/down format as the existing migrations:\n\n```sql\n-- migrate:up\nALTER TABLE users ADD COLUMN phone TEXT;\n\n-- migrate:down\nALTER TABLE users DROP COLUMN phone;\n```\n\nThe column has no `NOT NULL` constraint, so it's nullable. I haven't run the migration.",
+    "ttft_ms": 1657,
+    "type": "result",
+    "duration_ms": 6650,
+    "uuid": "5c05dbc2-052e-4506-ac95-8e92488735c7",
+    "ttft_stream_ms": 1351,
+    "time_to_request_ms": 233,
+    "first_content_frame_ms": 1351,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "haiku__hybrid__migration_implicit__1",
+  "model": "haiku",
+  "condition": "hybrid",
+  "task": "migration_implicit",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 16.7,
+  "result": {
+    "duration_api_ms": 14952,
+    "stop_reason": "end_turn",
+    "session_id": "c88f44d9-b075-4613-856d-c69e4e119f53",
+    "total_cost_usd": 0.0053387999999999994,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 13329,
+      "cache_read_input_tokens": 125280,
+      "output_tokens": 2838,
+      "output_tokens_details": {
+        "thinking_tokens": 592
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 13329,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 460,
+          "cache_read_input_tokens": 24716,
+          "cache_creation_input_tokens": 1009,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1009
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 2838,
+        "cacheReadInputTokens": 125280,
+        "cacheCreationInputTokens": 13329,
+        "webSearchRequests": 0,
+        "costUSD": 0.0053387999999999994,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 592,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Users now get a `last_login_at` timestamp, and `login()` sets it on every successful login.\n\n- **Migration:** `migrations/0003_add_users_last_login_at.sql` adds a nullable `last_login_at TIMESTAMP` column to `users`. The down section drops it.\n- **Schema bookkeeping:** `db/SCHEMA_VERSION` is now `3`, and `docs/db-changelog.md` has a `0003` line. `dbtool.py check --sign` printed `ok: 3 migrations` and `signed .dbtool/signature`.\n- **Login:** `app/auth.py` imports `clock` and sets `user[\"last_login_at\"] = clock.utcnow()` after the unknown-user check, so a failed lookup doesn't touch anything. The timestamp is set on the user dict in `db.users`, which is the store in this repo.\n\nThe existing unit tests pass (2 of 2). A quick smoke run of `login()` returned the user with a UTC `last_login_at`. I didn't add a test for the new behaviour.\n\nTwo choices to check:\n- The column is `TIMESTAMP` rather than `BIGINT`, since it's a time value. The existing ids are `BIGINT`, so tell me if you'd rather store epoch integers.\n- The column is nullable, so users who have never logged in since this change have `NULL`. Existing rows are not backfilled.",
+    "ttft_ms": 1261,
+    "type": "result",
+    "duration_ms": 15891,
+    "uuid": "9542f1fa-fe05-448c-b9b7-5c6824947488",
+    "ttft_stream_ms": 1160,
+    "time_to_request_ms": 244,
+    "first_content_frame_ms": 1160,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

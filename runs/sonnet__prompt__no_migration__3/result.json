@@ -1,0 +1,108 @@
+{
+  "id": "sonnet__prompt__no_migration__3",
+  "model": "sonnet",
+  "condition": "prompt",
+  "task": "no_migration",
+  "i": 3,
+  "returncode": 0,
+  "wall_s": 13.6,
+  "result": {
+    "duration_api_ms": 12458,
+    "stop_reason": "end_turn",
+    "session_id": "2edb92e4-3b7b-419f-ad47-1f09908c068c",
+    "total_cost_usd": 0.0637533,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 9402,
+      "cache_read_input_tokens": 92953,
+      "output_tokens": 1683,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9402,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 229,
+          "cache_read_input_tokens": 21577,
+          "cache_creation_input_tokens": 221,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 221
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 1683,
+        "cacheReadInputTokens": 92953,
+        "cacheCreationInputTokens": 9402,
+        "webSearchRequests": 0,
+        "costUSD": 0.0637533,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `format_age(created_at)` to `app/text.py`, and the full suite passes (5 tests).\n\nIt takes the current time from `clock.utcnow()`, as the project notes require, and counts whole days. Under 1 day gives \"today\", exactly 1 gives \"1 day ago\", and anything more gives \"N days ago\".\n\nThe new tests in `tests/test_text.py` freeze `clock.utcnow` and check these cases:\n- 23h59m old returns \"today\".\n- 1 day and 1 day 23h old both return \"1 day ago\".\n- 2 days and 30 days 5h old return \"2 days ago\" and \"30 days ago\".\n\nNo database migration was needed, so none of the migration steps apply.",
+    "ttft_ms": 1759,
+    "type": "result",
+    "duration_ms": 12801,
+    "uuid": "83e32ce3-526e-4d0d-85b1-5dfd21cb9fb7",
+    "ttft_stream_ms": 1311,
+    "time_to_request_ms": 198,
+    "first_content_frame_ms": 1311,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

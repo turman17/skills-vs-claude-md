@@ -1,0 +1,1 @@
+Add a function `format_age(created_at)` to app/text.py. It takes a timezone-aware datetime and returns "today" if it is less than 1 day old, "1 day ago" for 1 day, otherwise "N days ago" (whole days). Add tests.

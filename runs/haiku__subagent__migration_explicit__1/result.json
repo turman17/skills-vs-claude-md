@@ -1,0 +1,110 @@
+{
+  "id": "haiku__subagent__migration_explicit__1",
+  "model": "haiku",
+  "condition": "subagent",
+  "task": "migration_explicit",
+  "i": 1,
+  "returncode": 0,
+  "wall_s": 32.5,
+  "result": {
+    "duration_api_ms": 32153,
+    "stop_reason": "end_turn",
+    "session_id": "d2ed7a65-016c-4c36-9723-c7031d61027b",
+    "total_cost_usd": 0.007789505,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 8317,
+      "cache_read_input_tokens": 32034,
+      "output_tokens": 728,
+      "output_tokens_details": {
+        "thinking_tokens": 133
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8317,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 115,
+          "cache_read_input_tokens": 19638,
+          "cache_creation_input_tokens": 1075,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1075
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 5828,
+        "cacheReadInputTokens": 119623,
+        "cacheCreationInputTokens": 23479,
+        "webSearchRequests": 0,
+        "costUSD": 0.007789505,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1753,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 1,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 1
+      },
+      "started_in_background": 1,
+      "max_depth": 1,
+      "spawned_by_subagents": 0,
+      "completed": 1,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {
+        "db-migrator": 1
+      }
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I've handed the migration to the `db-migrator` agent, since this repo routes schema changes through it. It's running in the background: it will find the existing migration framework and conventions, add a nullable `phone` text column to `users` with a rollback that drops it, and check that it applies cleanly without touching any live database. I'll report the created files and verification output when it finishes.",
+    "ttft_ms": 1753,
+    "type": "result",
+    "duration_ms": 5356,
+    "uuid": "c4b8c06c-a5de-4842-af2d-d06ca18d10cc",
+    "ttft_stream_ms": 1080,
+    "time_to_request_ms": 158,
+    "first_content_frame_ms": 1080,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}
